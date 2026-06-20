@@ -38,23 +38,26 @@ const PlayerBar = () => {
   };
 
   const opts = {
-    height: '0',
-    width: '0',
-    playerVars: {
-      autoplay: 1,
-      controls: 0,
-      disablekb: 1,
-      modestbranding: 1,
-    },
-  };
+  height: '1',
+  width: '1',
+  playerVars: {
+    autoplay: 1,
+    controls: 0,
+    disablekb: 1,
+    modestbranding: 1,
+    playsinline: 1,
+    origin: window.location.origin,
+  },
+};
 
   const handlePlayerReady = (event) => {
     playerRef.current = event.target;
     if (playerRef.current) {
-      playerRef.current.setVolume(volume);
-      if (currentSong?.youtubeId && playing) {
+      playerRef.current.unMute();
+     playerRef.current.setVolume(100);
+      playerRef.current.playVideo();
         playerRef.current.playVideo();
-      }
+      
     }
   };
 
@@ -108,12 +111,13 @@ const PlayerBar = () => {
       transition={{ duration: 0.4 }}
     >
       {currentSong?.youtubeId && (
-        <div className="hidden">
+        <div style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}>
           <YouTube
             videoId={currentSong.youtubeId}
             opts={opts}
             onReady={handlePlayerReady}
             onStateChange={handlePlayerStateChange}
+            onError={(e) => console.log("YT ERROR:", e.data)}
           />
         </div>
       )}
